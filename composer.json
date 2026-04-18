@@ -1,0 +1,30 @@
+{
+    "name": "fernandwafo/clean-momo",
+    "description": "Mobile Money Cameroun receipt verification SDK — MTN MoMo & Orange Money",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["mobile-money", "cameroun", "mtn-momo", "orange-money", "ocr", "receipt-verification", "clean-momo"],
+    "require": {
+        "php": ">=7.4"
+    },
+    "suggest": {
+        "ext-curl": "Required for OCR API calls (stream_context fallback available)",
+        "ext-json": "Required for OCR API response parsing",
+        "ext-mbstring": "Recommended for reliable multibyte string handling"
+    },
+    "autoload": {
+        "psr-4": {
+            "CleanMOMO\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "CleanMOMO\\Laravel\\MomoAuthServiceProvider"
+            ],
+            "aliases": {
+                "MomoAuth": "CleanMOMO\\Laravel\\Facades\\MomoAuth"
+            }
+        }
+    }
+}
